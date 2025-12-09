@@ -1,65 +1,216 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Truck, Award, Leaf, HeartHandshake } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ProductCard } from "@/components/product-card";
+import { CategoryCard } from "@/components/category-card";
+import { TestimonialCard } from "@/components/testimonial-card";
+import { Newsletter } from "@/components/newsletter";
+import { categories, getFeaturedProducts, testimonials } from "@/lib/data";
 
-export default function Home() {
+const features = [
+  {
+    icon: Truck,
+    title: "Livraison Gratuite",
+    description: "Dès 50€ d'achat en France métropolitaine",
+  },
+  {
+    icon: Award,
+    title: "Qualité Premium",
+    description: "Sélection rigoureuse des meilleurs produits",
+  },
+  {
+    icon: Leaf,
+    title: "Éco-responsable",
+    description: "Emballages recyclables et sourcing éthique",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Service Client",
+    description: "Conseils personnalisés et support réactif",
+  },
+];
+
+export default function HomePage() {
+  const featuredProducts = getFeaturedProducts();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      {/* Hero Section */}
+      <section className="relative h-[80vh] min-h-[600px] flex items-center">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=1920&q=80"
+          alt="Tasse de thé fumante"
+          fill
+          className="object-cover"
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <h1 className="font-playfair text-4xl font-bold text-white sm:text-5xl lg:text-6xl mb-6">
+              L'art du thé et du café d'exception
+            </h1>
+            <p className="text-lg text-white/90 mb-8">
+              Depuis 1987, nous sélectionnons pour vous les meilleurs thés, cafés
+              et accessoires du monde entier. Découvrez une expérience gustative
+              unique.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button asChild size="lg" className="gap-2">
+                <Link href="/boutique">
+                  Découvrir la boutique
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="bg-white/10 text-white border-white/30 hover:bg-white/20">
+                <Link href="/a-propos">Notre histoire</Link>
+              </Button>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-12 bg-secondary">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((feature) => (
+              <div
+                key={feature.title}
+                className="flex items-start gap-4 p-4 rounded-lg bg-white"
+              >
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <feature.icon className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {feature.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Categories Section */}
+      <section className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-playfair text-3xl font-bold text-foreground sm:text-4xl mb-4">
+              Nos Catégories
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Explorez notre sélection soigneusement élaborée de thés, cafés,
+              tasses artisanales et accessoires pour sublimer vos moments de
+              dégustation.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((category) => (
+              <CategoryCard key={category.id} category={category} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products Section */}
+      <section className="py-16 bg-secondary">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between mb-12">
+            <div>
+              <h2 className="font-playfair text-3xl font-bold text-foreground sm:text-4xl mb-4">
+                Produits Vedettes
+              </h2>
+              <p className="text-muted-foreground max-w-2xl">
+                Nos coups de cœur, sélectionnés avec soin par notre équipe
+                d'experts.
+              </p>
+            </div>
+            <Button asChild variant="outline" className="hidden sm:flex gap-2">
+              <Link href="/boutique">
+                Voir tout
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.slice(0, 6).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+          <div className="mt-8 text-center sm:hidden">
+            <Button asChild variant="outline" className="gap-2">
+              <Link href="/boutique">
+                Voir tous les produits
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 items-center">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+              <Image
+                src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&q=80"
+                alt="Notre boutique"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <h2 className="font-playfair text-3xl font-bold text-foreground sm:text-4xl mb-6">
+                Une passion depuis 1987
+              </h2>
+              <p className="text-muted-foreground mb-4">
+                La Maison du Thé est née de la passion d'une voyageuse pour les
+                saveurs du monde. Après un séjour transformateur au Japon, Claire
+                Fontaine a décidé de partager sa découverte de l'art du thé avec
+                les Parisiens.
+              </p>
+              <p className="text-muted-foreground mb-6">
+                Aujourd'hui, nous continuons cette tradition d'excellence en
+                sélectionnant les meilleurs thés, cafés et accessoires auprès de
+                producteurs passionnés du monde entier.
+              </p>
+              <Button asChild variant="outline" className="gap-2">
+                <Link href="/a-propos">
+                  Découvrir notre histoire
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16 bg-secondary">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-playfair text-3xl font-bold text-foreground sm:text-4xl mb-4">
+              Ce que disent nos clients
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Découvrez les témoignages de notre communauté de passionnés.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {testimonials.map((testimonial) => (
+              <TestimonialCard key={testimonial.id} testimonial={testimonial} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <Newsletter />
+    </>
   );
 }
